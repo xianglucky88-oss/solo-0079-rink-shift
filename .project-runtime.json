@@ -1,0 +1,51 @@
+{
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "opening",
+      "command": "npm run demo -- opening"
+    },
+    {
+      "workflow_id": "movement",
+      "command": "npm run demo -- movement"
+    },
+    {
+      "workflow_id": "passing",
+      "command": "npm run demo -- passing"
+    },
+    {
+      "workflow_id": "interception",
+      "command": "npm run demo -- interception"
+    },
+    {
+      "workflow_id": "rebound",
+      "command": "npm run demo -- rebound"
+    },
+    {
+      "workflow_id": "guard",
+      "command": "npm run demo -- guard"
+    },
+    {
+      "workflow_id": "shift",
+      "command": "npm run demo -- shift"
+    },
+    {
+      "workflow_id": "rival",
+      "command": "npm run demo -- rival"
+    },
+    {
+      "workflow_id": "score",
+      "command": "npm run demo -- score"
+    },
+    {
+      "workflow_id": "final",
+      "command": "npm run demo -- final"
+    }
+  ]
+}

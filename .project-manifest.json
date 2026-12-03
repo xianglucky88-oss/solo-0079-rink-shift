@@ -1,0 +1,307 @@
+{
+  "name": "solo-0079-rink-shift",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "opening",
+      "name": "开球摆位",
+      "entry": "web/app.js",
+      "steps": [
+        "开球摆位",
+        "主队先持球，双方各三人起位"
+      ],
+      "success": "主队先持球，双方各三人起位",
+      "failure": "重新摆位保留各自剩余体力",
+      "verification": "npm run demo -- opening",
+      "module_ids": [
+        "match",
+        "faceoff",
+        "formation",
+        "roster"
+      ]
+    },
+    {
+      "id": "movement",
+      "name": "持球移动",
+      "entry": "web/app.js",
+      "steps": [
+        "持球移动",
+        "合法相邻空格落位并消耗体力"
+      ],
+      "success": "合法相邻空格落位并消耗体力",
+      "failure": "堵住目标或体力不足时不推进时钟",
+      "verification": "npm run demo -- movement",
+      "module_ids": [
+        "move",
+        "points",
+        "roster",
+        "energy",
+        "ball"
+      ]
+    },
+    {
+      "id": "passing",
+      "name": "传球换手",
+      "entry": "web/app.js",
+      "steps": [
+        "传球换手",
+        "畅通球路将球交给目标队员"
+      ],
+      "success": "畅通球路将球交给目标队员",
+      "failure": "过远与错误队友被拒绝",
+      "verification": "npm run demo -- passing",
+      "module_ids": [
+        "pass",
+        "lane",
+        "roster",
+        "ball"
+      ]
+    },
+    {
+      "id": "interception",
+      "name": "拦截球路",
+      "entry": "web/app.js",
+      "steps": [
+        "拦截球路",
+        "按距离起点最近的有效拦截点交接球权"
+      ],
+      "success": "按距离起点最近的有效拦截点交接球权",
+      "failure": "防护伸手范围变化会改变第一落点",
+      "verification": "npm run demo -- interception",
+      "module_ids": [
+        "lane",
+        "segment",
+        "pass",
+        "ball"
+      ]
+    },
+    {
+      "id": "rebound",
+      "name": "扑救后球位",
+      "entry": "web/app.js",
+      "steps": [
+        "扑救后球位",
+        "空落点形成活球"
+      ],
+      "success": "空落点形成活球",
+      "failure": "落点被占用则立即交给该队员",
+      "verification": "npm run demo -- rebound",
+      "module_ids": [
+        "shot",
+        "goalie",
+        "rebound",
+        "ball"
+      ]
+    },
+    {
+      "id": "guard",
+      "name": "护球对抗",
+      "entry": "web/app.js",
+      "steps": [
+        "护球对抗",
+        "护球消耗一次防护并保住球"
+      ],
+      "success": "护球消耗一次防护并保住球",
+      "failure": "未护球被抢断时转移持球权",
+      "verification": "npm run demo -- guard",
+      "module_ids": [
+        "guard",
+        "check",
+        "energy",
+        "ball"
+      ]
+    },
+    {
+      "id": "shift",
+      "name": "换班恢复",
+      "entry": "web/app.js",
+      "steps": [
+        "换班恢复",
+        "主选队员回三格，队友回一格"
+      ],
+      "success": "主选队员回三格，队友回一格",
+      "failure": "体力始终不超过五格",
+      "verification": "npm run demo -- shift",
+      "module_ids": [
+        "shift",
+        "energy",
+        "roster",
+        "clock"
+      ]
+    },
+    {
+      "id": "rival",
+      "name": "回合应对",
+      "entry": "web/app.js",
+      "steps": [
+        "回合应对",
+        "合法玩家动作后仅推进一个对手动作"
+      ],
+      "success": "合法玩家动作后仅推进一个对手动作",
+      "failure": "终场动作后不再补作对手动作",
+      "verification": "npm run demo -- rival",
+      "module_ids": [
+        "round",
+        "rival",
+        "path",
+        "action"
+      ]
+    },
+    {
+      "id": "score",
+      "name": "进球交接",
+      "entry": "web/app.js",
+      "steps": [
+        "进球交接",
+        "进球累计在射手一边，失球方中圈持球"
+      ],
+      "success": "进球累计在射手一边，失球方中圈持球",
+      "failure": "封堵优先于门将和比分提交",
+      "verification": "npm run demo -- score",
+      "module_ids": [
+        "shot",
+        "faceoff",
+        "goalie",
+        "clock"
+      ]
+    },
+    {
+      "id": "final",
+      "name": "终场记录",
+      "entry": "web/app.js",
+      "steps": [
+        "终场记录",
+        "达到步数上限后报告比分、胜负和事件序列"
+      ],
+      "success": "达到步数上限后报告比分、胜负和事件序列",
+      "failure": "比赛结束后拒绝动作",
+      "verification": "npm run demo -- final",
+      "module_ids": [
+        "round",
+        "clock",
+        "report",
+        "rival"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "action",
+      "path": "game/action.js"
+    },
+    {
+      "id": "ball",
+      "path": "game/ball.js"
+    },
+    {
+      "id": "check",
+      "path": "game/check.js"
+    },
+    {
+      "id": "clock",
+      "path": "game/clock.js"
+    },
+    {
+      "id": "energy",
+      "path": "game/energy.js"
+    },
+    {
+      "id": "faceoff",
+      "path": "game/faceoff.js"
+    },
+    {
+      "id": "formation",
+      "path": "game/formation.js"
+    },
+    {
+      "id": "goal",
+      "path": "game/goal.js"
+    },
+    {
+      "id": "goalie",
+      "path": "game/goalie.js"
+    },
+    {
+      "id": "guard",
+      "path": "game/guard.js"
+    },
+    {
+      "id": "lane",
+      "path": "game/lane.js"
+    },
+    {
+      "id": "match",
+      "path": "game/match.js"
+    },
+    {
+      "id": "move",
+      "path": "game/move.js"
+    },
+    {
+      "id": "pass",
+      "path": "game/pass.js"
+    },
+    {
+      "id": "path",
+      "path": "game/path.js"
+    },
+    {
+      "id": "points",
+      "path": "game/points.js"
+    },
+    {
+      "id": "rebound",
+      "path": "game/rebound.js"
+    },
+    {
+      "id": "report",
+      "path": "game/report.js"
+    },
+    {
+      "id": "rival",
+      "path": "game/rival.js"
+    },
+    {
+      "id": "roster",
+      "path": "game/roster.js"
+    },
+    {
+      "id": "round",
+      "path": "game/round.js"
+    },
+    {
+      "id": "rules",
+      "path": "game/rules.js"
+    },
+    {
+      "id": "segment",
+      "path": "game/segment.js"
+    },
+    {
+      "id": "shift",
+      "path": "game/shift.js"
+    },
+    {
+      "id": "shot",
+      "path": "game/shot.js"
+    },
+    {
+      "id": "voronoi",
+      "path": "game/voronoi.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "opening",
+      "movement",
+      "passing",
+      "interception",
+      "rebound",
+      "guard",
+      "shift",
+      "rival",
+      "score",
+      "final"
+    ]
+  }
+}

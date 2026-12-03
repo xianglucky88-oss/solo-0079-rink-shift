@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1120px; padding: 16px; font: 16px system-ui; color: #182945; background: #eff4f9; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 4px solid #204582; }
+header strong { font-size: 2rem; font-variant-numeric: tabular-nums; }
+main { display: grid; grid-template-columns: minmax(0, 4fr) minmax(180px, 1fr); gap: 24px; margin-top: 24px; }
+#board { display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; padding: 6px; border: 2px solid #204582; background: #bacde4; }
+button { background: white; color: inherit; border: 1px solid #9ab0c8; border-radius: 4px; padding: .45em; cursor: pointer; }
+button:disabled { cursor: default; }
+.square { aspect-ratio: 1.05; padding: 0; font-weight: 800; min-width: 0; background: #fbfcff; }
+.square.home { background: #87baff; }
+.square.away { background: #fcab9f; }
+.square.net { background: #a8bdd7; }
+.square.selected { outline: 3px solid #182945; z-index: 1; }
+.square.ball { border: 3px solid #ff9e00; }
+fieldset { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border: 1px solid #9ab0c8; }
+ul, ol { padding-left: 1.25em; }
+@media(max-width: 680px) { main { grid-template-columns: 1fr; } header h1 { font-size: 1.2rem; } }

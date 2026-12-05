@@ -1,6 +1,7 @@
-import { formation } from './formation.js';
+import { formation, legalFormation } from './formation.js';
 export function faceoff(state, side) {
-  state.players = ['home', 'away'].flatMap(team => formation(team)).map(fresh => {
+  const picked = state.protection ? legalFormation(state) : ['home', 'away'].flatMap(team => formation(team));
+  state.players = picked.map(fresh => {
     const previous = state.players.find(p => p.id === fresh.id);
     return { ...fresh, energy: previous?.energy ?? fresh.energy };
   });

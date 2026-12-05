@@ -5,4 +5,6 @@ export function faceoff(state, side) {
     return { ...fresh, energy: previous?.energy ?? fresh.energy };
   });
   state.ball = { holder: `${side}-1`, loose: null };
+  // 进球重摆不继承任何清空限制。
+  state.clearance = null;
 }

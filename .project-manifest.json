@@ -182,6 +182,60 @@
         "report",
         "rival"
       ]
+    },
+    {
+      "id": "markingNearest",
+      "name": "盯人训练-最近者优先漏人",
+      "entry": "tools/scenarios.js",
+      "steps": [
+        "客队无球时按当前占格穷举一对一盯防",
+        "先最大化盯人数量，再按最远距离、总距离、换人数量和固定顺序择优"
+      ],
+      "success": "最优方案盯满三名主队球员，最近者优先贪心只盯到两人",
+      "failure": "旧配对被当成固定分工或允许漏人",
+      "verification": "npm run demo -- markingNearest",
+      "module_ids": [
+        "marking",
+        "rival",
+        "roster",
+        "points"
+      ]
+    },
+    {
+      "id": "markingDetour",
+      "name": "盯人训练-挡路绕行",
+      "entry": "tools/scenarios.js",
+      "steps": [
+        "其他队员所在格不可穿，BFS 求到对手相邻格的最短走位",
+        "最远配对沿最短路径走一步"
+      ],
+      "success": "直线被挡时按 BFS 绕行步数行动，落点等于路径首格",
+      "failure": "按曼哈顿直线穿人或不走最短路径",
+      "verification": "npm run demo -- markingDetour",
+      "module_ids": [
+        "marking",
+        "rival",
+        "path",
+        "clock"
+      ]
+    },
+    {
+      "id": "markingEnergy",
+      "name": "盯人训练-体力撤配对",
+      "entry": "tools/scenarios.js",
+      "steps": [
+        "只在有体力的客队队员间配对，对手移动后每次重新计算",
+        "旧配对最多用于换人数量比较"
+      ],
+      "success": "防守人体力见底后旧配对被撤，换人计数大于零且战报可核对",
+      "failure": "无体力防守人仍占配对或沿用上一轮分工",
+      "verification": "npm run demo -- markingEnergy",
+      "module_ids": [
+        "marking",
+        "rival",
+        "energy",
+        "clock"
+      ]
     }
   ],
   "modules": [
@@ -228,6 +282,10 @@
     {
       "id": "lane",
       "path": "game/lane.js"
+    },
+    {
+      "id": "marking",
+      "path": "game/marking.js"
     },
     {
       "id": "match",
@@ -301,7 +359,10 @@
       "shift",
       "rival",
       "score",
-      "final"
+      "final",
+      "markingNearest",
+      "markingDetour",
+      "markingEnergy"
     ]
   }
 }

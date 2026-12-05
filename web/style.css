@@ -13,5 +13,6 @@ button:disabled { cursor: default; }
 .square.selected { outline: 3px solid #182945; z-index: 1; }
 .square.ball { border: 3px solid #ff9e00; }
 fieldset { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border: 1px solid #9ab0c8; }
+fieldset label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 ul, ol { padding-left: 1.25em; }
 @media(max-width: 680px) { main { grid-template-columns: 1fr; } header h1 { font-size: 1.2rem; } }

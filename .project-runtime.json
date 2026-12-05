@@ -46,6 +46,18 @@
     {
       "workflow_id": "final",
       "command": "npm run demo -- final"
+    },
+    {
+      "workflow_id": "markingNearest",
+      "command": "npm run demo -- markingNearest"
+    },
+    {
+      "workflow_id": "markingDetour",
+      "command": "npm run demo -- markingDetour"
+    },
+    {
+      "workflow_id": "markingEnergy",
+      "command": "npm run demo -- markingEnergy"
     }
   ]
 }

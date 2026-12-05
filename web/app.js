@@ -10,7 +10,7 @@ import { showFeed } from './feed.js';
 import { saveMatch } from './export.js';
 import { name, names } from './labels.js';
 const byId = id => document.getElementById(id);
-let state = newMatch(), selected = 'home-1';
+let state = newMatch({ marking: byId('marking-mode').checked }), selected = 'home-1';
 function choose(point, p) {
   if (p?.side !== 'home') return act(p ? 'poke' : 'move', { point });
   if (byId('pass-mode').checked && p.id !== selected) {
@@ -42,7 +42,8 @@ function render() {
     catch { return `${name(q.id)}：超出范围`; }
   }).join(' · ');
 }
-byId('restart').onclick = () => { state = newMatch(); selected = 'home-1'; byId('feedback').textContent = ''; byId('pass-mode').checked = false; render(); };
+byId('restart').onclick = () => { state = newMatch({ marking: byId('marking-mode').checked }); selected = 'home-1'; byId('feedback').textContent = ''; byId('pass-mode').checked = false; render(); };
+byId('marking-mode').onchange = event => { state = newMatch({ marking: event.target.checked }); selected = 'home-1'; byId('feedback').textContent = event.target.checked ? '已开启客队盯人训练，重新开球生效' : '已关闭盯人训练，重新开球生效'; byId('pass-mode').checked = false; render(); };
 byId('actions').onclick = event => {
   const { action, aim } = event.target.dataset;
   if (action) act(action, aim ? { aim: Number(aim) } : {});

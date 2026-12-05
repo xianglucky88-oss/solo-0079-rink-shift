@@ -46,6 +46,10 @@
     {
       "workflow_id": "final",
       "command": "npm run demo -- final"
+    },
+    {
+      "workflow_id": "delay",
+      "command": "npm run demo -- delay"
     }
   ]
 }

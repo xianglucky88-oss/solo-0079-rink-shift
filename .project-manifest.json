@@ -182,6 +182,31 @@
         "report",
         "rival"
       ]
+    },
+    {
+      "id": "delay",
+      "name": "延迟吹罚",
+      "entry": "web/app.js",
+      "steps": [
+        "开启延迟吹罚档",
+        "进攻半场内对已护球持球人的贴身抢球记犯规并进入最多两个有效动作的试行",
+        "试行进球成立则经过全正式并开球；失去控球、两次未进或步数用尽则吹回犯规后场面并退还用步",
+        "终场导出区分正式动作记录与犯规/吹回结论"
+      ],
+      "success": "核对球 A 终场步进球按进球结算；核对球 B 终场步恢复后吹回，球/站位/体力/剩余步数复原且主队立即继续",
+      "failure": "未开档时沿用原规则；中线不算进攻半场；试行中同款抢球按原护球处理；无效指令不消耗试行；犯规用完终场步不开试行",
+      "verification": "npm run demo -- delay",
+      "module_ids": [
+        "delay",
+        "check",
+        "action",
+        "round",
+        "report",
+        "match",
+        "labels",
+        "feed",
+        "board"
+      ]
     }
   ],
   "modules": [
@@ -200,6 +225,10 @@
     {
       "id": "clock",
       "path": "game/clock.js"
+    },
+    {
+      "id": "delay",
+      "path": "game/delay.js"
     },
     {
       "id": "energy",

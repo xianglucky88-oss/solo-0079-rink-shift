@@ -8,9 +8,17 @@ import { paintBoard } from './board.js';
 import { showLineup } from './lineup.js';
 import { showFeed } from './feed.js';
 import { saveMatch } from './export.js';
-import { name, names } from './labels.js';
+import { name, names, sideName } from './labels.js';
 const byId = id => document.getElementById(id);
-let state = newMatch(), selected = 'home-1';
+let state = newMatch();
+let selected = 'home-1';
+function delayConclusion(record) {
+  if (!record) return '';
+  if (record.outcome === 'goal') return '延迟吹罚：受犯队试行进球成立，进球与试行经过全部正式，按原规则开球。';
+  if (record.outcome === 'rollback') return `延迟吹罚：吹回犯规一步刚结束的场面，球与体力、站位、用步复原，${sideName(record.side)}继续。`;
+  if (record.outcome === 'final-foul') return '延迟吹罚：犯规动作已用完终场步，直接结算，未开启试行（犯规结论已记录）。';
+  return '';
+}
 function choose(point, p) {
   if (p?.side !== 'home') return act(p ? 'poke' : 'move', { point });
   if (byId('pass-mode').checked && p.id !== selected) {
@@ -21,8 +29,17 @@ function choose(point, p) {
 }
 function act(kind, details = {}) {
   try {
+    const recordsBefore = state.delayRecords.length;
     const result = round(state, { player: selected, kind, ...details });
-    byId('feedback').textContent = [result.first, result.response].filter(Boolean).map(e => names[e.code]).join(' · 对手：');
+    const parts = [names[result.first.code] ?? result.first.code];
+    for (const response of result.responses) parts.push(`对手 ${names[response.code] ?? response.code}`);
+    let text = parts.join(' → ');
+    if (state.delayRecords.length > recordsBefore) {
+      text += `　【${delayConclusion(state.delayRecords[state.delayRecords.length - 1])}】`;
+    } else if (state.trial) {
+      text += `　【延迟吹罚试行中：${sideName(state.trial.side)}受犯，有效动作 ${state.trial.used}/${state.trial.max}】`;
+    }
+    byId('feedback').textContent = text;
     byId('pass-mode').checked = false;
     render();
   } catch (error) { byId('feedback').textContent = error.message; }
@@ -33,6 +50,14 @@ function render() {
   byId('selected').textContent = name(selected);
   byId('out').disabled = state.status !== 'finished';
   byId('actions').disabled = state.status === 'finished';
+  const trial = byId('trial');
+  if (state.trial) {
+    trial.hidden = false;
+    trial.textContent = `延迟吹罚试行：${sideName(state.trial.side)}受犯（犯规于第 ${state.trial.foulClock} 步），受犯队最多再打 ${state.trial.max} 个有效动作，已用 ${state.trial.used}；试行中再遇同款抢球按原护球规则处理。`;
+  } else {
+    trial.hidden = true;
+    trial.textContent = '';
+  }
   paintBoard(byId('board'), state, selected, choose);
   showLineup(byId('lineup'), team(state, 'home'));
   showFeed(byId('feed'), state);
@@ -42,7 +67,24 @@ function render() {
     catch { return `${name(q.id)}：超出范围`; }
   }).join(' · ');
 }
-byId('restart').onclick = () => { state = newMatch(); selected = 'home-1'; byId('feedback').textContent = ''; byId('pass-mode').checked = false; render(); };
+byId('restart').onclick = () => {
+  state = newMatch({ delayWhistle: byId('delay-mode').checked });
+  selected = 'home-1';
+  byId('feedback').textContent = byId('delay-mode').checked
+    ? '已开启延迟吹罚档：进攻半场内对已护球持球人的贴身抢球记犯规，进入最多两步的试行。'
+    : '';
+  byId('pass-mode').checked = false;
+  render();
+};
+byId('delay-mode').addEventListener('change', event => {
+  state = newMatch({ delayWhistle: event.target.checked });
+  selected = 'home-1';
+  byId('feedback').textContent = event.target.checked
+    ? '延迟吹罚档已开启并重新开球：进攻半场内对已护球持球人的贴身抢球将记犯规，受犯队获得最多两步试行。'
+    : '延迟吹罚档已关闭并重新开球：沿用常规训练原规则。';
+  byId('pass-mode').checked = false;
+  render();
+});
 byId('actions').onclick = event => {
   const { action, aim } = event.target.dataset;
   if (action) act(action, aim ? { aim: Number(aim) } : {});

@@ -4,6 +4,7 @@ import { round } from '../game/round.js';
 import { player } from '../game/roster.js';
 import { passTarget } from '../game/pass.js';
 import { report } from '../game/report.js';
+import { runDelayCheck } from './delay-check.js';
 const match = newMatch;
 const home = 'home-1';
 const command = (s, kind, values = {}) => play(s, { player: s.active === 'home' ? home : 'away-1', kind, ...values });
@@ -18,5 +19,6 @@ export const scenarios = {
   shift() { const s = match(); player(s, home).energy = 1; return show(s, command(s, 'shift')); },
   rival() { const s = match(); return show(s, round(s, { player: home, kind: 'move', point: { x: 4, y: 3 } })); },
   score() { const s = match(); Object.assign(player(s, home), { x: 8, y: 4 }); return show(s, command(s, 'shoot', { aim: 2 })); },
-  final() { const s = match(); while (s.status === 'playing') round(s, { player: home, kind: 'shift' }); return report(s); }
+  final() { const s = match(); while (s.status === 'playing') round(s, { player: home, kind: 'shift' }); return report(s); },
+  delay() { const result = runDelayCheck(); if (!result.ok) throw Error(`延迟吹罚核对未通过 ${result.passed}/${result.total}`); return result; }
 };

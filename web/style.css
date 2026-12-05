@@ -10,6 +10,8 @@ button:disabled { cursor: default; }
 .square.home { background: #87baff; }
 .square.away { background: #fcab9f; }
 .square.net { background: #a8bdd7; }
+.square.gate { background: repeating-linear-gradient(45deg, #e9ef9e, #e9ef9e 6px, #f6f9d6 6px, #f6f9d6 12px); font-size: .8rem; color: #6a6a1f; }
+.square.gate.home, .square.gate.away { font-weight: 800; }
 .square.selected { outline: 3px solid #182945; z-index: 1; }
 .square.ball { border: 3px solid #ff9e00; }
 fieldset { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border: 1px solid #9ab0c8; }

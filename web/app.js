@@ -34,7 +34,7 @@ function render() {
   byId('out').disabled = state.status !== 'finished';
   byId('actions').disabled = state.status === 'finished';
   paintBoard(byId('board'), state, selected, choose);
-  showLineup(byId('lineup'), team(state, 'home'));
+  showLineup(byId('lineup'), state, 'home');
   showFeed(byId('feed'), state);
   const from = player(state, selected);
   byId('lanes').textContent = !holds(state, from) ? '选中持球队员后查看传球线路' : team(state, 'home').filter(q => q !== from).map(q => {

@@ -113,20 +113,40 @@
     },
     {
       "id": "shift",
-      "name": "换班恢复",
+      "name": "换班口换人",
       "entry": "web/app.js",
       "steps": [
-        "换班恢复",
-        "主选队员回三格，队友回一格"
+        "换班口换人",
+        "非持球队员在本队换班口用一次有效动作让资格匹配的候补同格换入"
       ],
-      "success": "主选队员回三格，队友回一格",
-      "failure": "体力始终不超过五格",
-      "verification": "npm run demo -- shift",
+      "success": "候补从同一格换入并接管阵容位置，下场者保留体力进入冷却",
+      "failure": "持球人、站错口或无合格候补时拒绝，非法换班不走时钟也不补体力",
+      "verification": "npm run verify",
       "module_ids": [
         "shift",
-        "energy",
+        "gates",
+        "bench",
         "roster",
         "clock"
+      ]
+    },
+    {
+      "id": "autoShift",
+      "name": "自动客队换班",
+      "entry": "game/rival.js",
+      "steps": [
+        "自动客队换班",
+        "有球无射门且无法推进时按体力净增量与推进落点择优换班"
+      ],
+      "success": "在帕累托前沿的可换方案中完成一次换班",
+      "failure": "无合法换法时让出行动，不补全队体力",
+      "verification": "npm run verify",
+      "module_ids": [
+        "rival",
+        "options",
+        "shift",
+        "gates",
+        "bench"
       ]
     },
     {
@@ -149,18 +169,20 @@
     },
     {
       "id": "score",
-      "name": "进球交接",
+      "name": "进球重摆",
       "entry": "web/app.js",
       "steps": [
-        "进球交接",
-        "进球累计在射手一边，失球方中圈持球"
+        "进球重摆",
+        "按现任队员占用的阵容位置重摆，失球方现任核心中圈开球"
       ],
-      "success": "进球累计在射手一边，失球方中圈持球",
+      "success": "现任队员对号重摆，开球权归现任核心，体力与候补冷却照旧",
       "failure": "封堵优先于门将和比分提交",
-      "verification": "npm run demo -- score",
+      "verification": "npm run verify",
       "module_ids": [
         "shot",
         "faceoff",
+        "formation",
+        "bench",
         "goalie",
         "clock"
       ]
@@ -194,6 +216,10 @@
       "path": "game/ball.js"
     },
     {
+      "id": "bench",
+      "path": "game/bench.js"
+    },
+    {
       "id": "check",
       "path": "game/check.js"
     },
@@ -212,6 +238,10 @@
     {
       "id": "formation",
       "path": "game/formation.js"
+    },
+    {
+      "id": "gates",
+      "path": "game/gates.js"
     },
     {
       "id": "goal",
@@ -236,6 +266,10 @@
     {
       "id": "move",
       "path": "game/move.js"
+    },
+    {
+      "id": "options",
+      "path": "game/options.js"
     },
     {
       "id": "pass",
@@ -299,6 +333,7 @@
       "rebound",
       "guard",
       "shift",
+      "autoShift",
       "rival",
       "score",
       "final"

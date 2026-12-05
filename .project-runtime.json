@@ -33,7 +33,11 @@
     },
     {
       "workflow_id": "shift",
-      "command": "npm run demo -- shift"
+      "command": "npm run verify"
+    },
+    {
+      "workflow_id": "autoShift",
+      "command": "npm run verify"
     },
     {
       "workflow_id": "rival",
@@ -41,7 +45,7 @@
     },
     {
       "workflow_id": "score",
-      "command": "npm run demo -- score"
+      "command": "npm run verify"
     },
     {
       "workflow_id": "final",
